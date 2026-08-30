@@ -38,6 +38,52 @@ The discipline follows the source study in the `mbrock/luv` workshop,
 - Cross-language semantic equivalence claims.
 - Changes to Nickel, Kamacite, or the runtime stack.
 
+## Use
+
+Import `contracts/quantity.ncl`. Apply its contracts to authored values and operation records.
+
+```nickel
+let Quantity = import "contracts/quantity.ncl" in
+{
+  specification = {
+    meaning = "request timeout",
+    dimension = "time",
+    unit = "millisecond",
+    character = "difference",
+  },
+  value = 250,
+  non_negative = true,
+} | Quantity.QuantityValue
+```
+
+The vocabulary provides these contracts:
+
+- `QuantitySpecification` binds the meaning, dimension, unit, and optional character.
+- `QuantityValue` rejects bare numbers and requires an explicit non-negativity mark.
+- `Negation` and `Addition` enforce the declared quantity character.
+- `Substitution` requires an interpretation when the named meaning changes.
+- `Conversion` requires an explicit target unit and preserves the named meaning.
+- `Comparison` rejects different units before a declared conversion.
+- `ClaimBoundary` rejects runtime algebra and cross-language equivalence claims.
+
+## Validation
+
+Run the complete positive and negative matrix:
+
+```sh
+nix flake check -L
+```
+
+Format the Nix and Nickel sources:
+
+```sh
+nix fmt
+```
+
 ## Lifecycle
 
 Use native Cairn lifecycle under `.cairn/`. See `AGENTS.md` for local notes.
+
+## References
+
+- [`mbrock/luv`](https://github.com/mbrock/luv/blob/main/wiki/quantities-and-measurement.org) — quantity meaning and measurement source study.
